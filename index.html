@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Sales Agent Demo</title>
+</head>
+<body>
+  <h2>AI Client Assistant</h2>
+  <form id="leadForm">
+    <input type="text" id="message" placeholder="Describe your project..." required />
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    document.getElementById('leadForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const message = document.getElementById('message').value;
+
+      await fetch('https://heatable-terminatively-cyrus.ngrok-free.dev/webhook/2ba0347a-3b89-455f-96d6-60585fb9b281', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message })
+      });
+
+      alert("Message sent! Our AI will respond soon.");
+    });
+  </script>
+</body>
+</html>
